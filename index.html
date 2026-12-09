@@ -1,275 +1,378 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aubrielle Quito | Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <script src="https://cdn.tailwindcss.com"></script>
+<title>Aubrielle Quito | Portfolio</title>
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        lavender: {
-                            50: '#faf7ff',
-                            100: '#f3ebff',
-                            200: '#e6d4ff',
-                            300: '#d7bcff',
-                            400: '#c29cff',
-                            500: '#ab7fff'
-                        },
-                        peach: {
-                            50: '#fff8f4',
-                            100: '#ffeede',
-                            200: '#ffd8bc',
-                            300: '#ffc29b',
-                            400: '#ffab7a',
-                            500: '#ff9561'
-                        },
-                        darkbg: '#16141c',
-                        carddark: '#231f2e'
-                    }
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config = {
+    darkMode: 'media', // uses browser/device preference
+
+    theme: {
+        extend: {
+
+            colors: {
+
+                primary: {
+                    50: '#f7f4fa',
+                    100: '#ece4f4',
+                    200: '#d8c5e7',
+                    300: '#bfa0d6',
+                    400: '#9f77bf',
+                    500: '#8554a5',
+                    600: '#70428c',
+                    700: '#5b3570',
+                    800: '#442853',
+                    900: '#2f1b3a'
+                },
+
+                accent: {
+                    50: '#fff4eb',
+                    100: '#ffe5cc',
+                    200: '#ffd1a3',
+                    300: '#ffb875',
+                    400: '#ff9d4a',
+                    500: '#f8831f',
+                    600: '#e46f12'
+                },
+
+                surface: {
+                    light: '#FFFFFF',
+                    dark: '#111111'
+                },
+
+                panel: {
+                    light: '#F8F8F8',
+                    dark: '#1A1A1A'
                 }
+            },
+
+            fontFamily: {
+
+                display: [
+                    'Inter',
+                    'sans-serif'
+                ],
+
+                body: [
+                    'Inter',
+                    'sans-serif'
+                ]
+            },
+
+            boxShadow: {
+
+                glow:
+                '0 0 40px rgba(159,119,191,0.25)'
             }
         }
-    </script>
+    }
+}
+</script>
+
 </head>
 
 <body class="
-    bg-white
-    text-slate-800
-    dark:bg-darkbg
-    dark:text-slate-100
-    transition-colors duration-300
+bg-surface-light
+text-zinc-900
+font-body
+dark:bg-surface-dark
+dark:text-zinc-100
+transition-colors
+duration-300
 ">
 
-    <!-- NAVIGATION -->
-    <nav class="
-        fixed
-        top-0
-        w-full
-        backdrop-blur-md
-        bg-white/80
-        dark:bg-darkbg/80
-        border-b
-        border-lavender-200
-        z-50
-    ">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+<!-- ================= NAV ================= -->
 
-            <h1 class="text-xl font-bold text-lavender-500">
-                AQ
-            </h1>
+<nav class="
+fixed top-0
+left-0
+right-0
+z-50
+backdrop-blur-lg
+bg-white/70
+dark:bg-black/70
+border-b
+border-zinc-200
+dark:border-zinc-800
+">
 
-            <ul class="flex gap-6 text-sm font-medium">
-                <li>
-                    <a href="#home" class="hover:text-peach-400">
-                        Home
-                    </a>
-                </li>
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-5">
 
-                <li>
-                    <a href="#about" class="hover:text-peach-400">
-                        About
-                    </a>
-                </li>
+        <a href="#hero"
+           class="font-bold tracking-widest uppercase">
+           AQ
+        </a>
 
-                <li>
-                    <a href="#works" class="hover:text-peach-400">
-                        Works
-                    </a>
-                </li>
+        <ul class="flex gap-8 text-sm uppercase tracking-wide">
 
-                <li>
-                    <a href="#contact" class="hover:text-peach-400">
-                        Contact
-                    </a>
-                </li>
+            <li>
+                <a href="#hero" class="hover:text-accent-400">
+                    Home
+                </a>
+            </li>
 
-                <!-- Separate Pages (optional) -->
-                <!--
-                <li><a href="resume.html">Resume</a></li>
-                <li><a href="services.html">Services</a></li>
-                -->
-            </ul>
+            <li>
+                <a href="#about" class="hover:text-accent-400">
+                    About
+                </a>
+            </li>
+
+            <li>
+                <a href="#works" class="hover:text-accent-400">
+                    Work
+                </a>
+            </li>
+
+            <li>
+                <a href="#contact" class="hover:text-accent-400">
+                    Contact
+                </a>
+            </li>
+
+            <!-- Multi-page setup -->
+            <!--
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            -->
+        </ul>
+
+    </div>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section
+id="hero"
+class="
+min-h-screen
+flex
+items-center
+justify-center
+px-6
+">
+
+    <div class="max-w-5xl text-center">
+
+        <p class="
+        uppercase
+        tracking-[0.4em]
+        text-accent-500
+        mb-4">
+            Graphic Designer
+        </p>
+
+        <h1 class="
+        text-6xl
+        md:text-8xl
+        font-black
+        leading-none
+        mb-6">
+
+            Aubrielle
+            <span class="text-primary-400">
+                Quito
+            </span>
+
+        </h1>
+
+        <p class="
+        max-w-2xl
+        mx-auto
+        text-lg
+        text-zinc-600
+        dark:text-zinc-400">
+
+            Branding, editorial design,
+            marketing materials &
+            visual storytelling.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section
+id="about"
+class="py-32 px-6">
+
+    <div class="max-w-5xl mx-auto">
+
+        <h2 class="text-5xl font-bold mb-10">
+            About
+        </h2>
+
+        <p class="text-lg leading-relaxed max-w-3xl">
+
+            Creative designer focused on
+            visual communication, branding,
+            publication design, typography,
+            marketing campaigns and digital experiences.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= WORKS ================= -->
+
+<section
+id="works"
+class="py-32 px-6">
+
+    <div class="max-w-7xl mx-auto">
+
+        <h2 class="text-5xl font-bold mb-16">
+            Selected Work
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <!-- Project -->
+            <article class="
+            bg-panel-light
+            dark:bg-panel-dark
+            rounded-3xl
+            overflow-hidden
+            shadow-glow">
+
+                <img
+                src="images/jujutsu-01.jpg"
+                alt="Jujutsu Cover Design 1"
+                class="aspect-[4/5] object-cover w-full">
+
+                <div class="p-8">
+
+                    <h3 class="text-2xl font-bold mb-3">
+                        Jujutsu Kaisen Cover I
+                    </h3>
+
+                    <p>
+                        Manga cover redesign concept exploring
+                        visual hierarchy and typography.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- Project -->
+            <article class="
+            bg-panel-light
+            dark:bg-panel-dark
+            rounded-3xl
+            overflow-hidden
+            shadow-glow">
+
+                <img
+                src="images/jujutsu-02.jpg"
+                alt="Jujutsu Cover Design 2"
+                class="aspect-[4/5] object-cover w-full">
+
+                <div class="p-8">
+
+                    <h3 class="text-2xl font-bold mb-3">
+                        Jujutsu Kaisen Cover II
+                    </h3>
+
+                    <p>
+                        Alternate publication design with
+                        stronger contrast and compositional balance.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- Project -->
+            <article class="
+            bg-panel-light
+            dark:bg-panel-dark
+            rounded-3xl
+            overflow-hidden
+            shadow-glow">
+
+                <img
+                src="images/coachella-2027.jpg"
+                alt="Coachella Branding"
+                class="aspect-[4/5] object-cover w-full">
+
+                <div class="p-8">
+
+                    <h3 class="text-2xl font-bold mb-3">
+                        Coachella 2027
+                    </h3>
+
+                    <p>
+                        Festival branding system including
+                        posters, color palette, typography
+                        and promotional applications.
+                    </p>
+
+                </div>
+
+            </article>
 
         </div>
-    </nav>
 
-    <!-- HERO -->
-    <section id="home"
-        class="min-h-screen flex items-center justify-center px-6">
+    </div>
 
-        <div class="max-w-4xl text-center">
+</section>
 
-            <p class="text-peach-400 uppercase tracking-widest mb-4">
-                Graphic Designer • Branding • Illustration
-            </p>
+<!-- ================= CONTACT ================= -->
 
-            <h1 class="text-5xl md:text-7xl font-black mb-6">
-                Designing Experiences
-                <span class="text-lavender-400">
-                    Through Visual Communication
-                </span>
-            </h1>
+<section
+id="contact"
+class="
+py-32
+px-6
+text-center">
 
-            <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
-                Creative portfolio showcasing branding, graphic design, and illustration.
-            </p>
+    <h2 class="text-5xl font-bold mb-6">
+        Let's Create Something
+    </h2>
 
-        </div>
-    </section>
+    <p class="mb-10 text-zinc-600 dark:text-zinc-400">
+        Available for freelance, branding and design collaborations.
+    </p>
 
-    <!-- ABOUT -->
-    <section id="about" class="py-24 px-6">
-        <div class="max-w-5xl mx-auto">
+    <a href="mailto:your@email.com"
+       class="
+       inline-flex
+       px-8
+       py-4
+       rounded-full
+       bg-primary-500
+       hover:bg-accent-500
+       text-white
+       transition-colors">
 
-            <h2 class="text-4xl font-bold mb-8">
-                About Me
-            </h2>
+        Contact Me
 
-            <p class="text-lg leading-relaxed">
-                I'm Aubrielle Quito, a graphic designer and illustrator, passionate about sharing my work.
-            </p>
+    </a>
 
-        </div>
-    </section>
+</section>
 
-    <!-- WORKS -->
-    <section id="works" class="py-24 px-6">
+<!-- ================= FOOTER ================= -->
 
-        <div class="max-w-7xl mx-auto">
+<footer class="
+border-t
+border-zinc-200
+dark:border-zinc-800
+py-8
+text-center">
 
-            <h2 class="text-4xl font-bold mb-12">
-                Featured Works
-            </h2>
+    © 2026 Aubrielle Quito
 
-            <div class="grid md:grid-cols-3 gap-8">
-
-                <!-- PROJECT 1 -->
-                <article class="
-                    bg-lavender-50
-                    dark:bg-carddark
-                    rounded-3xl
-                    overflow-hidden
-                    shadow-lg
-                ">
-                    <img
-                        src="images/jujutsu-cover-1.jpg"
-                        alt="Jujutsu Kaisen Cover Redesign 1"
-                        class="w-full h-72 object-cover"
-                    >
-
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold mb-2">
-                            Manga Cover Concept I
-                        </h3>
-
-                        <p>
-                            Jujutsu Kaisen Book Cover redesign featuring
-                            bold typography and character illustration.
-                        </p>
-                    </div>
-                </article>
-
-                <!-- PROJECT 2 -->
-                <article class="
-                    bg-peach-50
-                    dark:bg-carddark
-                    rounded-3xl
-                    overflow-hidden
-                    shadow-lg
-                ">
-                    <img
-                        src="images/jujutsu-cover-2.jpg"
-                        alt="Jujutsu Kaisen Cover Redesign 2"
-                        class="w-full h-72 object-cover"
-                    >
-
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold mb-2">
-                            Manga Cover Concept II
-                        </h3>
-
-                        <p>
-                            Alternate cover direction using strong hierarchy,
-                            colour contrast and visual balance.
-                        </p>
-                    </div>
-                </article>
-
-                <!-- PROJECT 3 -->
-                <article class="
-                    bg-lavender-50
-                    dark:bg-carddark
-                    rounded-3xl
-                    overflow-hidden
-                    shadow-lg
-                ">
-                    <img
-                        src="images/coachella-2027.jpg"
-                        alt="Coachella Branding Project"
-                        class="w-full h-72 object-cover"
-                    >
-
-                    <div class="p-6">
-                        <h3 class="text-2xl font-bold mb-2">
-                            Coachella 2027 Branding
-                        </h3>
-
-                        <p>
-                            Complete festival identity system including
-                            poster design, colour palette, typography,
-                            and promotional assets.
-                        </p>
-                    </div>
-                </article>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact"
-        class="py-24 px-6 text-center">
-
-        <div class="max-w-3xl mx-auto">
-
-            <h2 class="text-4xl font-bold mb-6">
-                Let's Create Together
-            </h2>
-
-            <p class="mb-8">
-                Interested in branding, graphic design, or creative collaboration?
-            </p>
-
-            <a href="mailto:hello@example.com"
-               class="
-                    inline-block
-                    px-8
-                    py-4
-                    rounded-full
-                    bg-lavender-400
-                    text-white
-                    font-semibold
-                    hover:bg-peach-400
-                    transition
-               ">
-                Get In Touch
-            </a>
-
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="border-t border-slate-200 dark:border-slate-700 py-8">
-        <div class="text-center text-sm">
-            © 2027 Aubrielle Quito. All Rights Reserved.
-        </div>
-    </footer>
+</footer>
 
 </body>
 </html>
